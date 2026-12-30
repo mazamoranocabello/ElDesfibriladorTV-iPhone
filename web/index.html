@@ -1,0 +1,1492 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="dark">
+
+    <title>El Desfibrilador TV · FDT</title>
+    <meta name="theme-color" content="#090e16">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Desfibrilador TV">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./icon-180.png">
+    <link rel="icon" type="image/png" href="./icon-192.png">
+
+    <style>
+
+        :root {
+            --blue: #409aff;
+            --background: #090e16;
+            --panel: #152131;
+            --white: #ffffff;
+            --muted: #a7b5c8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(
+                ellipse at 50% 0%,
+                #172c45 0%,
+                #090e16 70%
+            );
+            color: var(--white);
+            font-family: Arial, Helvetica, sans-serif;
+            min-height: 100vh;
+        }
+
+        main {
+            padding: 5vh 6vw;
+            max-width: 1920px;
+            margin: auto;
+        }
+
+        header {
+            margin-bottom: 5vh;
+        }
+
+        header h1 {
+            font-size: clamp(26px, 3vw, 48px);
+            letter-spacing: 3px;
+            margin: 0;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: clamp(14px, 1.4vw, 22px);
+            margin-top: 12px;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .home-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 4vw;
+        }
+
+        .home-card {
+            position: relative;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 2 / 1;
+            padding: 0;
+            border: 3px solid #35465b;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #101923;
+            color: white;
+            cursor: pointer;
+            transition: transform .18s, border-color .18s;
+        }
+
+        .home-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+        .home-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to top,
+                rgba(0,0,0,.95) 0%,
+                rgba(0,0,0,.30) 25%,
+                transparent 55%
+            );
+            pointer-events: none;
+        }
+
+        .card-label {
+            position: absolute;
+            bottom: 6%;
+            left: 0;
+            width: 100%;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .card-label h2 {
+            font-size: clamp(28px, 3vw, 48px);
+            letter-spacing: 3px;
+            margin: 0 0 8px;
+        }
+
+        .card-label p {
+            color: #d3deeb;
+            font-size: clamp(12px, 1.3vw, 20px);
+            margin: 0;
+        }
+
+        .nav-button:focus {
+            outline: none;
+            border-color: var(--blue);
+            box-shadow:
+                0 0 0 4px rgba(64,154,255,.25),
+                0 0 25px rgba(64,154,255,.45);
+            transform: scale(1.025);
+        }
+
+        .section-title {
+            font-size: clamp(24px, 3vw, 42px);
+            margin: 0 0 4vh;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .menu-card {
+            background: linear-gradient(
+                135deg,
+                #203650,
+                #142030
+            );
+            border: 3px solid #35465b;
+            border-radius: 16px;
+            min-height: 130px;
+            padding: 24px;
+            color: white;
+            text-align: left;
+            cursor: pointer;
+            transition: .18s;
+        }
+
+        .menu-card h2 {
+            font-size: clamp(20px, 2.2vw, 32px);
+            margin: 0 0 12px;
+        }
+
+        .menu-card p {
+            color: var(--muted);
+            font-size: clamp(14px, 1.4vw, 20px);
+            margin: 0;
+        }
+
+        .back-button {
+            margin-top: 4vh;
+            background: #182638;
+            color: white;
+            border: 3px solid #35465b;
+            border-radius: 12px;
+            padding: 14px 30px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        footer {
+            margin-top: 5vh;
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+    .match-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.match-card {padding:12px;min-width:0;overflow:hidden}
+.match-card .thumbnail {width:100%;height:clamp(75px,18vh,180px);object-fit:contain;background:#090e16;border-radius:8px;display:block}
+.match-card .match-info {display:flex;align-items:center;gap:12px;margin:6px 0}
+.match-card .rival-shield {width:clamp(36px,5vw,76px);height:clamp(36px,5vw,76px);object-fit:contain;flex-shrink:0}
+.match-card .match-details {min-width:0;flex:1}
+.match-card .match-details p {margin:3px 0}
+.match-card .win {color:#73d99a}.match-card .loss {color:#ff8585}.match-card .draw {color:#b9c3cf}
+.match-card .video-label {margin:6px 0 0}
+.match-card {align-self:stretch}
+.match-card h2 {font-size:18px;margin:6px 0}
+.match-card p {font-size:16px;overflow-wrap:break-word}
+.match-card strong {display:block;font-size:26px;margin:4px 0}
+#match-status {color:var(--muted);margin:16px 0}
+
+body.season-mode main {padding:0 4vw; height:100vh; display:flex; flex-direction:column; overflow:hidden}
+body.season-mode header {margin:0; padding:2vh 0 1vh; flex-shrink:0}
+body.season-mode header h1 {font-size:clamp(18px,2.1vw,34px);letter-spacing:1px}
+body.season-mode header .subtitle, body.season-mode footer {display:none}
+#matches.active {display:flex;flex-direction:column;min-height:0;flex:1}
+.season-bar {display:flex;align-items:center;gap:12px;flex-shrink:0;padding:0 0 1vh}
+.season-bar .section-title {font-size:clamp(16px,1.8vw,28px);margin:0;flex:1}
+.season-bar .back-button {margin:0;padding:7px 14px;font-size:clamp(12px,1.2vw,18px)}
+#match-status {margin:0 0 1vh;font-size:clamp(12px,1.2vw,18px)}
+.match-scroll {overflow-y:auto;min-height:0;flex:1;padding:8px 8px 20px;scroll-padding:8px;overscroll-behavior:contain}
+.group-title {font-size:clamp(15px,1.6vw,24px);margin:4px 0 12px}
+.match-grid {gap:16px;margin-bottom:20px}
+.match-card {padding:0;display:flex;flex-direction:column;min-height:0;text-align:left;overflow:hidden}
+.match-card .thumbnail {height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:0}
+.match-card h2 {font-size:clamp(12px,1.25vw,20px);margin:8px 10px 3px}
+.match-card .match-info {gap:8px;margin:3px 10px;flex:1}
+.match-card .rival-shield {width:clamp(28px,3.8vw,60px);height:clamp(28px,3.8vw,60px)}
+.match-card .match-details p {font-size:clamp(11px,1.1vw,18px);margin:2px 0}
+.match-card strong {font-size:clamp(18px,2vw,32px);margin:2px 0}
+.match-card .video-label {font-size:clamp(11px,1.1vw,17px);margin:4px 10px 9px}
+.match-card:focus {transform:none}
+
+/* V6: adaptación a pantallas táctiles y tamaños de pantalla */
+@media (pointer: coarse) {
+    main { padding: 20px 4vw; }
+    header { margin-bottom: 20px; }
+    header h1 { font-size: clamp(22px, 4vw, 36px); letter-spacing: 1px; }
+    .subtitle { margin-top: 8px; }
+    footer { display: none; }
+    .home-grid, .menu-grid { gap: 16px; }
+    .home-card { border-radius: 14px; }
+    .card-label h2 { font-size: clamp(24px, 4vw, 38px); margin-bottom: 4px; }
+    .menu-card { min-height: 100px; padding: 16px; }
+    .back-button { min-height: 48px; }
+    .nav-button:focus:not(:focus-visible) { transform: none; box-shadow: none; border-color: #35465b; }
+    body.season-mode main { padding: 0 3vw; }
+    body.season-mode header { padding: 12px 0 8px; }
+    .season-bar { flex-wrap: wrap; gap: 8px; }
+    .season-bar .section-title { flex: 1 1 100%; font-size: 18px; }
+    .season-bar .back-button { font-size: 14px; min-height: 44px; }
+    #match-status { font-size: 14px; }
+    .match-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .match-card { padding: 0; min-height: 0; }
+    .match-card h2 { font-size: 16px; }
+    .match-card .match-details p { font-size: 14px; }
+    .match-card strong { font-size: 24px; }
+    .match-card .rival-shield { width: 48px; height: 48px; }
+    .match-card .video-label { font-size: 14px; }
+}
+@media (pointer: coarse) and (max-width: 599px) and (orientation: portrait) {
+    .home-grid, .menu-grid, .match-grid { grid-template-columns: minmax(0, 1fr); }
+    .home-card { aspect-ratio: 2 / 1; }
+    .match-card .rival-shield { width: 56px; height: 56px; }
+}
+@media (pointer: coarse) and (min-width: 1000px) {
+    .match-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@supports (height: 100dvh) {
+    body.season-mode main { height: 100dvh; }
+}
+/* V6 - Diseño específico para televisores */
+
+body.device-tv .match-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+body.device-tv .home-grid,
+body.device-tv .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+body.device-tv .season-bar {
+    flex-direction: row;
+    flex-wrap: nowrap;
+}
+
+body.device-tv footer {
+    display: block;
+}
+
+body.device-tv.season-mode footer {
+    display: none;
+}
+body.device-tv .season-bar .section-title {
+    flex: 1;
+    font-size: clamp(16px, 1.8vw, 28px);
+}
+/* V8.3: encabezados sin recortar ni duplicar títulos */
+.tournament-banner { aspect-ratio: 2 / 1; background: #101923; }
+.tournament-banner img { object-fit: cover; }
+.tournament-banner { background: #000; }
+.tournament-banner::after { display: none; }
+
+#upcoming.active {display:flex;flex-direction:column;flex:1;min-height:0}
+#upcoming-content {overflow-y:auto;min-height:0;flex:1;padding:8px 8px 24px;scroll-behavior:smooth}
+.upcoming-card {background:var(--panel);border:1px solid #35465b;border-radius:16px;padding:18px;margin-bottom:16px;line-height:1.55;font-size:clamp(15px,1.5vw,23px)}
+.upcoming-card img {display:block;max-width:100%;max-height:65vh;width:auto;height:auto;object-fit:contain;margin:12px auto;border-radius:8px}
+.upcoming-card p {margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#upcoming-status {color:var(--muted);margin:4px 8px}
+body.device-tv .upcoming-card img {max-height:70vh}
+
+#splash {position:fixed;inset:0;z-index:9999;background:#090e16;display:flex;align-items:center;justify-content:center;pointer-events:none;animation:splashOut .35s 1s forwards}
+#splash img {width:min(48vw,320px);border-radius:20px;animation:splashIn .5s ease-out}
+@keyframes splashIn {from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@keyframes splashOut {to{opacity:0;visibility:hidden}}
+#featured-section[hidden],#featured[hidden]{display:none}
+.featured-heading{display:flex;align-items:center;justify-content:space-between;color:#62e69b;font-weight:bold;letter-spacing:1px;margin:0 0 10px;font-size:clamp(14px,1.4vw,22px)}
+#featured-new{background:#207548;color:white;border-radius:6px;padding:4px 8px;font-size:.8em} #featured-new[hidden]{display:none}
+#featured{display:block;width:100%;padding:14px;text-align:left;background:linear-gradient(125deg,#142a25,#10201e);color:white;border:2px solid #43c983;border-radius:14px;cursor:pointer;box-shadow:0 0 12px #43c98326;font:inherit}
+.featured-row{display:flex;align-items:center;gap:14px}.featured-details{flex:1;min-width:0;overflow-wrap:anywhere} #featured img{width:37%;max-width:280px;aspect-ratio:16/9;object-fit:contain;background:#101b22;border-radius:8px} #featured-teams{display:block;font-size:clamp(14px,1.6vw,24px)} #featured-score{display:block;font-size:clamp(24px,3vw,42px);margin:5px 0;color:#e5eee9} #featured-score.win{color:#62e69b} #featured-score.loss{color:#ff8585} #featured-score.draw{color:#f5cf66} #featured-meta{display:block;color:#b9c9c5;font-size:clamp(12px,1.3vw,20px)} .featured-play{display:block;text-align:center;background:#207548;color:white;padding:10px;border-radius:8px;margin-top:12px;font-weight:bold} #featured:focus{outline:3px solid #a1ffca;outline-offset:3px}
+.explore-divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:clamp(11px,1.2vw,18px);letter-spacing:1px;margin:22px 0 16px}.explore-divider:before,.explore-divider:after{content:'';flex:1;height:1px;background:#35465b}
+body.device-tv #featured{padding:10px 16px} body.device-tv #featured img{max-width:220px} body.device-tv .featured-play{margin-top:8px;padding:6px} body.device-tv .explore-divider{margin:12px 0}
+.match-card .draw{color:#f5cf66}.video-label{font-weight:bold}.video-label.available{color:#73d99a}.video-label.waiting{color:#b9c3cf}
+.skeleton{min-height:150px;border-radius:12px;background:linear-gradient(100deg,#152131 25%,#263b50 50%,#152131 75%);background-size:200% 100%;animation:shimmer 1.5s infinite}
+@keyframes shimmer{to{background-position:-200% 0}} @media(prefers-reduced-motion:reduce){.skeleton,#splash img{animation:none}}
+
+body.device-tv .nav-button:focus {outline:3px solid #9bd6ff;outline-offset:2px;box-shadow:0 0 16px #409aff99;position:relative;z-index:2;transform:scale(1.015)}
+body.device-tv #featured:focus {outline-color:#a1ffca;box-shadow:0 0 18px #43c98388}
+#app-info {margin:20px 0 8px;color:#aab9ca;font-size:clamp(12px,1.1vw,18px);text-align:center;line-height:1.6}
+
+/* V9.5.2: inicio compacto, exclusivo para TV */
+body.device-tv.home-mode main {padding: 2.5vh 4vw 2vh;}
+body.device-tv.home-mode header {margin:0 0 2vh;}
+body.device-tv.home-mode header h1 {font-size:clamp(20px,4.8vh,42px);letter-spacing:1px;}
+body.device-tv.home-mode .subtitle {font-size:clamp(12px,2.4vh,20px);margin-top:.6vh;}
+body.device-tv #home .featured-heading {font-size:clamp(12px,2.5vh,20px);margin-bottom:1vh;}
+body.device-tv #featured {display:flex;align-items:center;gap:2vw;padding:1.2vh 1.2vw;}
+body.device-tv #featured[hidden] {display:none;}
+body.device-tv #featured .featured-row {flex:1;min-width:0;gap:1.5vw;}
+body.device-tv #featured img {width:auto;height:16vh;max-width:30%;}
+body.device-tv #featured-teams {font-size:clamp(12px,2.7vh,23px);}
+body.device-tv #featured-score {font-size:clamp(20px,4.5vh,38px);margin:.5vh 0;}
+body.device-tv #featured-meta {font-size:clamp(11px,2.2vh,18px);}
+body.device-tv #featured .featured-play {margin:0;padding:1.8vh 1.6vw;font-size:clamp(12px,2.5vh,21px);flex-shrink:0;}
+body.device-tv #home .explore-divider {margin:1.8vh 0 1.4vh;font-size:clamp(10px,2vh,16px);}
+body.device-tv #fdt-hub .home-grid {gap:2vw;}
+body.device-tv #fdt-hub .home-card {height:36vh;aspect-ratio:auto;border-radius:12px;}
+body.device-tv #fdt-hub .home-card img {object-fit:cover;object-position:center;}
+body.device-tv #fdt-hub .card-label h2 {font-size:clamp(18px,4.5vh,38px);margin:0;}
+body.device-tv #fdt-hub .card-label p {font-size:clamp(11px,2.3vh,18px);}
+body.device-tv #home .home-tools {display:flex;align-items:center;justify-content:space-between;gap:2vw;margin-top:2vh;}
+body.device-tv #app-info {margin:0;text-align:left;font-size:clamp(10px,2vh,16px);}
+body.device-tv #home #update-button {margin:0!important;padding:1vh 1.5vw!important;font-size:clamp(12px,2.3vh,19px)!important;}
+body.device-tv.home-mode footer {margin-top:1.8vh;font-size:clamp(10px,2vh,16px);}
+body.device-tv #home .nav-button:focus {transform:none;}
+
+
+/* V9.6.1: home layout only */
+body:not(.device-tv) #fdt-hub .home-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+@media (orientation:portrait) and (max-width:599px) {
+ body:not(.device-tv) #fdt-hub .home-grid {grid-template-columns:minmax(0,1fr);}
+}
+body.device-tv #fdt-hub .home-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2vw;}
+body.device-tv #fdt-hub .home-card {height:30vh;}
+body.device-tv #fdt-hub .card-label h2 {font-size:clamp(12px,1.65vw,26px);overflow-wrap:break-word;}
+body.device-tv #fdt-hub .card-label p {font-size:clamp(10px,1.1vw,17px);}
+
+
+.extra-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}.extra-card{padding:0;overflow:hidden;text-align:left;min-width:0}.extra-card img.cover{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.extra-card .extra-info{padding:12px;display:flex;align-items:center;gap:10px}.extra-info img{width:48px;height:48px;object-fit:contain}.extra-info span{overflow-wrap:anywhere}.instagram-grid .cover{aspect-ratio:9/16!important;object-fit:contain!important;background:#000;max-height:55vh}.photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.photo-grid button{border:2px solid #35465b;background:#101923;padding:0;border-radius:8px;overflow:hidden}.photo-grid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}body.device-tv .extra-grid{grid-template-columns:repeat(3,minmax(0,1fr))}body.device-tv .photo-grid{grid-template-columns:repeat(5,minmax(0,1fr))}#photo-view{position:fixed;inset:0;background:#000;z-index:100;display:flex;flex-direction:column}#full-photo{width:100%;min-height:0;flex:1;object-fit:contain}#photo-controls{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:8px}#photo-controls button{margin:0;padding:8px;font-size:14px} @media(max-width:599px) and (orientation:portrait){.marco-grid{grid-template-columns:1fr}}
+.standings-table{width:100%;border-collapse:collapse;font-size:clamp(12px,1.4vw,20px)}.standings-table th,.standings-table td{padding:10px 6px;text-align:center;border-bottom:1px solid #35465b}.standings-table .team{text-align:left;min-width:145px}.standings-table img{width:28px;height:28px;object-fit:contain;vertical-align:middle;margin-right:6px}.standings-table .ours{background:#164a34;color:#b9ffcf;font-weight:bold}.standings-table th{background:#203650}.standings-wrap{overflow:auto;max-height:70vh}.standings-wrap:focus{outline:2px solid #409aff}.standings-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.standings-controls button{margin:0;padding:8px 12px}.standings-controls select{background:#182638;color:white;padding:10px;border:2px solid #40566d;border-radius:8px;font:inherit}
+/* Clasificación compacta, sin escudos */
+#standings .section-title{margin-bottom:12px}
+#standings > p{margin:8px 0;font-size:clamp(12px,1.3vw,18px)}
+#standings .standings-controls{gap:6px;margin:8px 0}
+#standings .standings-controls button,#standings .standings-controls select{font-size:clamp(12px,1.3vw,18px);padding:7px 9px;min-height:44px}
+#standings .standings-table th,#standings .standings-table td{padding:7px 4px}
+#standings .standings-table .team{min-width:105px;overflow-wrap:anywhere}
+#standings .standings-table th{position:sticky;top:0;z-index:1}
+@media(max-width:599px){#standings .standings-table{font-size:11px}#standings .standings-table th,#standings .standings-table td{padding:7px 3px}}
+
+/* V10.0: dos equipos, una portada. El menú histórico de FDT conserva su diseño. */
+.team-panel {border:1px solid #335242;border-left:4px solid #58ca8e;border-radius:16px;padding:14px 16px;margin:0 0 16px;background:linear-gradient(120deg,#152b25,#101b20)}
+.team-panel.senior {border-color:#795033;border-left-color:#f5a450;background:linear-gradient(120deg,#302216,#171c23)}
+.team-heading {font-size:clamp(18px,2.4vw,32px);letter-spacing:.5px;color:#8ef0b4;margin:0 0 10px}
+.senior .team-heading {color:#ffb66c}
+.team-entry {width:100%;margin-top:10px;padding:12px 16px;min-height:44px;background:#215b3b;border:2px solid #489d6d;color:white;border-radius:10px;font:inherit;font-weight:bold;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+.senior .team-entry {background:#8c4c23;border-color:#c77d45}
+.team-entry .enter-arrow {font-size:1.2em;margin-left:12px}
+#featured-section .featured-heading {font-size:clamp(12px,1.3vw,19px);margin-bottom:6px;letter-spacing:0}
+#featured {box-shadow:none}
+#featured img {object-fit:cover}
+.team-empty {margin:0;padding:12px 0;color:var(--muted);font-size:clamp(13px,1.4vw,20px)}
+.senior-preview {display:flex;align-items:center;gap:14px}
+.senior-preview img {width:37%;max-width:250px;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.senior-preview p {margin:4px 0;color:#e3c9b3;font-size:clamp(13px,1.4vw,20px)}
+.senior-preview strong {font-size:clamp(14px,1.8vw,25px)}
+#senior .menu-card, #senior-stats .menu-card {background:linear-gradient(135deg,#402c20,#201c1b);border-color:#795033}
+#senior .section-title, #senior-stats .section-title {color:#ffb66c}
+#senior .nav-button:focus,#senior-stats .nav-button:focus,.senior .nav-button:focus {outline:3px solid #ffbd7d;outline-offset:2px;box-shadow:0 0 14px #f4a35a77}
+.source-note {color:var(--muted);font-size:clamp(13px,1.35vw,19px);margin:0 0 20px;line-height:1.45}
+body.device-tv #home .team-panel {padding:1.1vh 1.4vw;margin-bottom:1.5vh;border-radius:12px}
+body.device-tv #home .team-heading {font-size:clamp(16px,3.8vh,29px);margin-bottom:.8vh}
+body.device-tv #home #featured {padding:.7vh 1vw}
+body.device-tv #home #featured img {height:13vh;width:auto;max-width:33%}
+body.device-tv #home #featured-score {font-size:clamp(17px,3.8vh,32px);margin:.3vh 0}
+body.device-tv #home .featured-heading {font-size:clamp(11px,2.3vh,17px);margin-bottom:.6vh}
+body.device-tv #home .team-entry {min-height:0;padding:.8vh 1.3vw;margin-top:.8vh;font-size:clamp(13px,2.7vh,21px)}
+body.device-tv #home .senior-preview img {height:10vh;width:auto;max-width:33%}
+body.device-tv #home .senior-preview p {font-size:clamp(11px,2.35vh,17px)}
+body.device-tv #home .senior-preview strong {font-size:clamp(13px,2.7vh,21px)}
+body.device-tv #home .home-tools {margin-top:1vh}
+body.device-tv #fdt-hub .back-button {margin-top:2vh;padding:1vh 2vw}
+body.device-tv #fdt-hub .section-title {margin:0 0 2vh}
+@media (max-width:599px) and (orientation:portrait) {
+ .team-panel {padding:12px;margin-bottom:14px}
+ #featured {padding:10px}
+ .featured-row,.senior-preview {gap:10px}
+ #featured img,.senior-preview img {width:42%}
+ .team-entry {font-size:15px}
+}
+
+/* V10.1: fichas Senior y resumen destacado naranja. */
+#senior-featured[hidden] {display:none!important}
+#senior-featured {display:block;width:100%;padding:14px;text-align:left;background:linear-gradient(125deg,#38281d,#211b18);color:white;border:2px solid #d88a45;border-radius:14px;cursor:pointer;font:inherit}
+#senior-featured img {width:37%;max-width:280px;aspect-ratio:16/9;object-fit:cover;background:#171c23;border-radius:8px}
+#senior-featured-teams {display:block;font-size:clamp(14px,1.6vw,24px)}
+#senior-featured-score {display:block;font-size:clamp(24px,3vw,42px);margin:5px 0}
+#senior-featured-score.win {color:#73d99a} #senior-featured-score.loss {color:#ff8585} #senior-featured-score.draw {color:#f5cf66}
+#senior-featured-meta {display:block;color:#e3c9b3;font-size:clamp(12px,1.3vw,20px)}
+#senior-featured .featured-play {background:#8c4c23}
+#senior-featured:focus {outline:3px solid #ffbd7d;outline-offset:3px;box-shadow:0 0 14px #f4a35a77}
+#senior-featured-note {margin:4px 0 0;font-size:12px;color:#e3c9b3}
+#senior-featured-note:empty {display:none}
+#senior-content.active {display:flex;flex-direction:column;flex:1;min-height:0}
+#senior-content .section-title {color:#ffb66c}
+#senior-status {color:var(--muted);margin:0 0 1vh;font-size:clamp(12px,1.2vw,18px)}
+.senior-scroll {overflow-y:auto;min-height:0;flex:1;padding:8px 8px 20px;scroll-padding:8px;overscroll-behavior:contain}
+#senior-content .menu-card {background:linear-gradient(135deg,#402c20,#201c1b);border-color:#795033}
+#senior-content .nav-button:focus {outline:3px solid #ffbd7d;outline-offset:2px;box-shadow:0 0 14px #f4a35a77}
+.senior-venue {color:#e3c9b3;font-size:.85em!important}
+body.device-tv #home #senior-featured {display:flex;align-items:center;gap:2vw;padding:.7vh 1vw}
+body.device-tv #home #senior-featured .featured-row {flex:1;min-width:0;gap:1.5vw}
+body.device-tv #home #senior-featured img {height:13vh;width:auto;max-width:33%}
+body.device-tv #home #senior-featured-teams {font-size:clamp(12px,2.7vh,23px)}
+body.device-tv #home #senior-featured-score {font-size:clamp(17px,3.8vh,32px);margin:.3vh 0}
+body.device-tv #home #senior-featured-meta {font-size:clamp(11px,2.2vh,18px)}
+body.device-tv #home #senior-featured .featured-play {margin:0;padding:1.8vh 1.6vw;font-size:clamp(12px,2.5vh,21px);flex-shrink:0}
+@media (max-width:599px) and (orientation:portrait) {#senior-featured {padding:10px}#senior-featured img {width:42%}}
+
+/* V10.2: estadísticas de Senior; estilos exclusivos de FFCM. */
+#ffcm-data.active{display:flex;flex-direction:column;flex:1;min-height:0;gap:8px}
+#ffcm-data .section-title{color:#ffb66c;margin:0}
+#ffcm-data .nav-button:focus{outline:3px solid #ffbd7d;outline-offset:2px;box-shadow:0 0 12px #f4a35a77}
+.ffcm-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex-shrink:0}
+.ffcm-controls .back-button{margin:0}
+#ffcm-rounds{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#ffcm-rounds[hidden]{display:none}
+#ffcm-status{margin:0;flex-shrink:0;color:#e3c9b2;font-size:clamp(12px,1.3vw,16px)}
+#ffcm-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;border:1px solid #65442d;border-radius:12px;background:#1f1b18;padding:8px;scrollbar-color:#d58d49 #30251d}
+.ffcm-table{border-collapse:separate;border-spacing:0;width:100%;font-size:clamp(13px,1.25vw,19px);font-variant-numeric:tabular-nums}
+.ffcm-table th,.ffcm-table td{padding:9px 10px;text-align:center;border-bottom:1px solid #4b382b;white-space:nowrap}
+.ffcm-table th{position:sticky;top:0;background:#493023;color:#ffe1c1;z-index:2}
+.ffcm-table .team{text-align:left;white-space:normal;min-width:125px}
+.ffcm-table tr:nth-child(even) td{background:#28211d}
+.ffcm-table tr.ffcm-ours td{background:#67401e;color:#ffe5c7;font-weight:bold}
+.ffcm-cross{width:max-content}.ffcm-cross th,.ffcm-cross td{width:105px;min-width:105px;max-width:105px;font-size:12px;padding:8px}.ffcm-cross th{white-space:normal}
+.ffcm-cross th:first-child,.ffcm-cross td:first-child{position:sticky;left:0;background:#36291f;text-align:left;z-index:1;min-width:145px;white-space:normal}
+.ffcm-cross thead th:first-child{z-index:3;background:#493023}
+.ffcm-cross tr.ffcm-ours td:first-child{background:#67401e}
+.ffcm-cross .ffcm-our-column{color:#ffc480;background:#51341f!important}
+.ffcm-legend{color:#cfb59e;font-size:13px;margin:10px 0}
+.ffcm-chart{width:100%;min-width:550px;max-width:1050px;margin:0 auto 14px;display:block}
+#ffcm-scroll .ffcm-score{color:#ffd0a0;font-weight:bold}
+#ffcm-scroll .ffcm-empty{padding:18px;color:#cfb59e}
+@media(max-width:600px){.ffcm-controls .back-button{padding:8px 10px}#ffcm-scroll{padding:3px}.ffcm-table td,.ffcm-table th{padding:7px}.ffcm-controls{gap:6px}}
+
+/* V10.3: resultados por equipo y próximo rival. */
+#team-results.active{display:flex;flex-direction:column;flex:1;min-height:0;gap:8px;--team-accent:#77c66e;--team-panel:#20392b;--team-edge:#456a50}
+#team-results.senior-results{--team-accent:#ffb66c;--team-panel:#493023;--team-edge:#795033}
+#team-results .section-title{color:var(--team-accent);margin:0}
+#team-results .nav-button:focus{outline:3px solid var(--team-accent);outline-offset:2px}
+#team-results-status{margin:0;flex-shrink:0;color:var(--muted);font-size:clamp(12px,1.3vw,16px)}
+#team-results-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;border:1px solid var(--team-edge);border-radius:12px;padding:8px;background:#141d19}
+#team-results.senior-results #team-results-scroll{background:#1f1b18}
+#team-results-scroll .ffcm-table th{background:var(--team-panel);color:var(--white)}
+#team-results-scroll .ffcm-table td{border-color:var(--team-edge)}
+#team-results-scroll .ffcm-table tr:nth-child(even) td{background:#ffffff08}
+#team-results-scroll .ffcm-table .team{text-align:left;min-width:145px}
+.team-result-line{padding:10px 12px;border:1px solid var(--team-edge);border-radius:10px;background:var(--team-panel);margin:0 0 10px}
+.team-result-line h3{margin:0;color:var(--team-accent);font-size:clamp(15px,1.6vw,23px)}
+.team-result-line p{margin:5px 0 0;font-size:clamp(13px,1.25vw,17px)}
+.team-result-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.team-result-chip{padding:8px 11px;background:var(--team-panel);border:1px solid var(--team-edge);border-radius:7px;font-size:clamp(13px,1.3vw,18px)}
+#team-results-scroll .outcome-g{color:#8ce5a1;font-weight:bold}
+#team-results-scroll .outcome-e{color:#f5cf66;font-weight:bold}
+#team-results-scroll .outcome-p{color:#ff9797;font-weight:bold}
+@media(max-width:600px){#team-results-scroll{padding:4px}.team-result-line{padding:8px}.team-result-chip{padding:6px 8px}}
+
+/* V10.5 · previa independiente de las pantallas anteriores */
+#fdt-hub,#match-preview {--pv-accent:#83d9a1;--pv-panel:#20382c;--pv-edge:#47725a;--pv-bg:#15221b}
+#senior,#match-preview.pv-senior {--pv-accent:#ffbc7a;--pv-panel:#422d20;--pv-edge:#94633c;--pv-bg:#241d18}
+.pv-card {width:100%;margin:0 0 3vh;padding:14px 18px;border:2px solid var(--pv-edge);border-radius:16px;background:linear-gradient(125deg,var(--pv-panel),var(--pv-bg));color:white;text-align:left;font:inherit;cursor:pointer}
+.pv-card:focus,#match-preview .nav-button:focus{outline:3px solid var(--pv-accent);outline-offset:3px;box-shadow:0 0 12px var(--pv-edge);transform:none}
+.pv-label{display:block;color:var(--pv-accent);font-size:clamp(11px,1.3vw,17px);font-weight:bold;letter-spacing:.08em}
+.pv-card-row{display:flex;align-items:center;gap:12px;margin:6px 0}
+.pv-card-crest{width:clamp(28px,4.2vw,52px);height:clamp(28px,4.2vw,52px);object-fit:contain;flex-shrink:0}.pv-card-crest[hidden]{display:none}
+.pv-card-match{flex:1;min-width:0;font-size:clamp(15px,2vw,25px);font-weight:bold;overflow-wrap:break-word}
+.pv-entry{color:var(--pv-accent);font-size:clamp(13px,1.25vw,18px);font-weight:bold;white-space:nowrap}
+.pv-note{display:block;color:#b8c5c6;font-size:clamp(11px,1.15vw,15px);line-height:1.35}
+#match-preview.active{display:flex;flex-direction:column;flex:1;min-height:0;gap:8px;padding-bottom:8px}
+#match-preview .section-title{color:var(--pv-accent);margin:0}
+#preview-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;border:1px solid var(--pv-edge);border-radius:12px;background:var(--pv-bg);padding:12px}
+#preview-scroll:focus{outline:2px solid var(--pv-accent)}
+#preview-status{margin:0;color:#b8c5c6;font-size:clamp(12px,1.2vw,16px);min-height:1.2em;line-height:1.4}
+.pv-hero{padding:15px 10px 12px;background:linear-gradient(120deg,var(--pv-panel),var(--pv-bg));border:1px solid var(--pv-edge);border-radius:12px;text-align:center}
+.pv-duel{display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);align-items:center;gap:10px;margin:10px 0}
+.pv-club{min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;font-weight:bold;font-size:clamp(14px,1.8vw,25px);overflow-wrap:anywhere}
+.pv-club img{width:clamp(40px,7vw,85px);height:clamp(40px,7vw,85px);object-fit:contain;display:block}
+.pv-club img[hidden]{display:none}
+.pv-club small{font-size:.77em;font-weight:normal;color:#bcc8c4}
+.pv-vs{font-size:clamp(16px,2vw,24px);color:var(--pv-accent);font-weight:bold}
+.pv-section{margin:18px 0 0;padding:13px;border:1px solid var(--pv-edge);border-radius:12px;background:#ffffff06}
+.pv-section h3{margin:0 0 12px;color:var(--pv-accent);font-size:clamp(17px,1.6vw,23px)}
+.pv-section p{margin:6px 0;font-size:clamp(13px,1.2vw,17px);line-height:1.4}
+.pv-compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,1.3fr) minmax(0,1fr);font-size:clamp(13px,1.5vw,20px);text-align:center;align-items:center;gap:1px}
+.pv-compare span{padding:8px 4px;background:#ffffff07;border-bottom:1px solid #ffffff0f;overflow-wrap:anywhere}
+.pv-compare .pv-value{font-weight:bold;font-variant-numeric:tabular-nums}
+.pv-compare .pv-team{color:var(--pv-accent);font-weight:bold;background:transparent}
+.pv-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pv-side{min-width:0;padding:10px;border-radius:8px;background:var(--pv-panel)}
+.pv-side h4{margin:0 0 8px;font-size:clamp(13px,1.4vw,19px)}
+.pv-form{display:flex;gap:5px;margin:8px 0;flex-wrap:wrap}
+.pv-form span{min-width:26px;padding:5px;text-align:center;font-weight:bold;border-radius:5px;background:#364248;color:white}
+.pv-form .pv-g{background:#285c38;color:#b6f3c9}.pv-form .pv-e{background:#665123;color:#ffe7a4}.pv-form .pv-p{background:#6b3031;color:#ffd2d2}
+.pv-matchrow{display:flex;justify-content:space-between;align-items:center;gap:7px;padding:8px 0;border-bottom:1px solid #ffffff17;font-size:clamp(12px,1.2vw,17px)}
+.pv-matchrow span:first-child{min-width:0;overflow-wrap:anywhere}.pv-matchrow strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+.pv-matchrow small{color:#bdc8c0;display:block;font-size:.85em;margin-top:3px}
+.pv-meeting{font-size:clamp(17px,2vw,25px);font-weight:bold;text-align:center;padding:10px;overflow-wrap:anywhere}
+body.device-tv .pv-card{padding:1.5vh 1.4vw;margin-bottom:2vh}
+body.device-tv #fdt-hub .home-card{height:25vh}
+body.device-tv #senior .menu-card{min-height:12vh;padding:1.4vh 1.6vw}
+@media(max-width:599px){.pv-card{padding:12px}.pv-card-row{flex-wrap:wrap;gap:5px}.pv-entry{font-size:12px}.pv-two{grid-template-columns:1fr}.pv-section{padding:10px}#preview-scroll{padding:7px}.pv-compare span{padding:7px 3px}}
+
+
+/* FDT 9.8: todas las opciones accesibles directamente, con desplazamiento en TV. */
+body.device-tv #fdt-hub .home-card {height:24vh;}
+body.device-tv #fdt-hub .pv-card {padding:1vh 1.4vw;margin-bottom:1.6vh;}
+body.device-tv #fdt-hub .pv-card-row {margin:.5vh 0;}
+body.device-tv #fdt-hub .pv-card-crest {width:clamp(24px,5vh,48px);height:clamp(24px,5vh,48px);}
+body.device-tv #fdt-hub .pv-card-match {font-size:clamp(13px,2.7vh,24px);}
+body.device-tv #fdt-hub .pv-label,body.device-tv #fdt-hub .pv-note {font-size:clamp(10px,2vh,17px);}
+/* iOS: áreas seguras, desplazamiento y controles táctiles. */
+body{overscroll-behavior-y:none; -webkit-text-size-adjust:100%; overflow-x:hidden;}
+main{padding-top:max(3vh,env(safe-area-inset-top));padding-bottom:max(4vh,env(safe-area-inset-bottom));padding-left:max(5vw,env(safe-area-inset-left));padding-right:max(5vw,env(safe-area-inset-right));}
+body.season-mode main{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);padding-left:max(3vw,env(safe-area-inset-left));padding-right:max(3vw,env(safe-area-inset-right));}
+@supports(height:100dvh){body.season-mode main{height:100dvh;}}
+body:not(.device-tv) footer{display:none;}
+#photo-view{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);}
+button,select{touch-action:manipulation;}
+.nav-button:focus:not(:focus-visible){outline:none;}
+#pwa-install{margin:12px 0 0;text-align:center;color:#a7b5c8;font-size:13px;line-height:1.55;}
+#pwa-install[hidden]{display:none}
+#pwa-player[hidden]{display:none!important;}
+#pwa-player{position:fixed;inset:0;z-index:500;background:#070a10;color:white;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:calc(env(safe-area-inset-top) + 56px) max(10px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 48px) max(10px,env(safe-area-inset-left));}
+#pwa-player-toolbar{position:absolute;top:env(safe-area-inset-top);left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:center;gap:12px;}
+#pwa-player-toolbar button,#pwa-youtube-link{border:1px solid #40566d;border-radius:10px;background:#1a293b;color:#fff;text-decoration:none;padding:11px 14px;font:inherit;}
+#pwa-frame-box{width:100%;height:100%;min-height:0;display:grid;place-items:center;}
+#pwa-frame-box iframe{border:0;width:100%;height:100%;max-width:100%;max-height:100%;}
+#pwa-player.vertical #pwa-frame-box iframe{width:min(100%,45vh);height:100%;}
+#pwa-player-info{position:absolute;bottom:max(10px,env(safe-area-inset-bottom));text-align:center;padding:0 12px;color:#a7b5c8;font-size:12px;}
+.pwa-source-link{display:inline-block;margin-left:6px;color:#a3d8ff;text-decoration:underline;}
+</style>
+</head>
+
+<body class="home-mode">
+<div id="splash" aria-hidden="true"><img src="splash_logo.webp" alt=""></div>
+
+<main>
+
+    <header>
+        <h1>EL DESFIBRILADOR TV</h1>
+        <div class="subtitle">
+            Tus partidos, resúmenes y torneos
+        </div>
+    </header>
+
+    <!-- PANTALLA PRINCIPAL -->
+
+    <section id="home" class="screen active">
+        <article class="team-panel">
+            <h2 class="team-heading">FDT · Infantil</h2>
+            <p class="team-empty" id="fdt-featured-empty">Último resumen aún no cargado.</p>
+            <div id="featured-section" hidden><div class="featured-heading"><span>ÚLTIMO RESUMEN DISPONIBLE</span><span id="featured-new" hidden>NUEVO</span></div><button id="featured" class="nav-button" hidden><div class="featured-row"><img alt="Miniatura del partido"><div class="featured-details"><strong id="featured-teams"></strong><strong id="featured-score"></strong><span id="featured-meta"></span></div></div><span class="featured-play">▶ VER ÚLTIMO VÍDEO</span></button></div>
+        </article>
+        <div id="fdt-hub">
+        <button id="pv-card-rffm" class="pv-card nav-button" onclick="openMatchPreview('rffm')" aria-label="Ver previa del próximo partido">
+            <span class="pv-label">PRÓXIMO PARTIDO</span>
+            <span class="pv-card-row"><img class="pv-card-crest pv-card-home" alt="" hidden><span class="pv-card-match">Consultar calendario</span><img class="pv-card-crest pv-card-away" alt="" hidden><span class="pv-entry">Ver previa ›</span></span>
+            <span class="pv-note" role="status">Consulta automática de la federación</span>
+        </button>
+
+        <div class="home-grid">
+
+            <button id="fdt-button"
+                    class="home-card nav-button"
+                    onclick="showScreen('fdt')">
+
+                <img src="fdt.webp" alt="FDT">
+
+                <div class="card-label">
+                    <h2>FDT</h2>
+                    <p>Temporadas y partidos</p>
+                </div>
+
+            </button>
+
+            <button id="torneos-button"
+                    class="home-card nav-button"
+                    onclick="showScreen('torneos')">
+
+                <img src="torneos.webp" alt="Torneos">
+
+                <div class="card-label">
+                    <h2>TORNEOS</h2>
+                    <p>Competiciones y vídeos</p>
+                </div>
+
+            </button>
+
+
+            <button id="marco-button" class="home-card nav-button" onclick="loadExtra('marco')">
+                <img src="marco.webp" alt="">
+                <div class="card-label"><h2>EL RINCÓN DE MARCO</h2><p>Galería fotográfica</p></div>
+            </button>
+
+            <button id="instagram-button" class="home-card nav-button" onclick="loadExtra('instagram')">
+                <img src="instagram.webp" alt="">
+                <div class="card-label"><h2>INSTAGRAM</h2><p>Vídeos verticales</p></div>
+            </button>
+        </div>
+
+
+        </div>
+        <div class="home-tools"><div id="app-info"><span id="app-version"></span> · <span id="app-updated">Buscando datos publicados…</span></div>
+    <button id="update-button" class="nav-button" style="display:block;margin:12px auto;padding:12px 20px;background:#192a3b;color:white;border:2px solid #40566d;border-radius:12px;font:inherit" onclick="pwaRefreshHome()">Actualizar datos</button></div>
+        <p id="pwa-install" hidden>En iPhone: Safari → Compartir → Añadir a pantalla de inicio.</p>
+    </section>
+    <section id="match-preview" class="screen">
+        <h2 id="preview-title" class="section-title">Previa del partido</h2>
+        <div class="ffcm-controls">
+            <button id="pv-back" class="back-button nav-button" onclick="backScreen()">← Volver</button>
+            <button class="back-button nav-button" onclick="requestPreview(previewFed,true,true)">Actualizar</button>
+            <button id="pv-rival" class="back-button nav-button" onclick="openPreviewResults()" disabled>Resultados del rival</button>
+        </div>
+        <p id="preview-status" role="status"></p>
+        <div id="preview-scroll" class="nav-button" tabindex="0" aria-label="Previa del partido; flechas para desplazarte">
+            <div id="pv-hero" class="pv-hero"></div>
+            <div id="pv-standings" class="pv-section" hidden></div>
+            <div id="pv-history" class="pv-section" hidden></div>
+            <div id="pv-meeting" class="pv-section" hidden></div>
+            <div id="pv-scorers" class="pv-section" hidden></div>
+        </div>
+    </section>
+    <section id="team-results" class="screen">
+        <h2 id="team-results-title" class="section-title"></h2>
+        <div class="ffcm-controls">
+            <button class="back-button nav-button" onclick="backScreen()">← Volver</button>
+            <button class="back-button nav-button" onclick="loadTeamResults(teamResultsFed,teamResultsMode,true)">Actualizar</button>
+            <button id="team-results-switch" class="back-button nav-button" onclick="loadTeamResults(teamResultsFed,teamResultsMode==='own'?'rival':'own')">Próximo rival</button>
+        </div>
+        <p id="team-results-status" role="status"></p>
+        <div id="team-results-scroll" class="nav-button" tabindex="0" aria-label="Resultados; usa las flechas para desplazarte"></div>
+    </section>
+
+
+    <section id="marco" class="screen"><div class="season-bar"><h2 class="section-title">EL RINCÓN DE MARCO</h2><button class="back-button nav-button" onclick="goFdtHub()">← Volver</button><button class="back-button nav-button" onclick="loadExtra('marco',true)">Actualizar</button></div><p id="marco-status" role="status"></p><div id="marco-grid" class="extra-grid marco-grid"></div></section>
+
+    <section id="instagram" class="screen"><div class="season-bar"><h2 class="section-title">INSTAGRAM</h2><button class="back-button nav-button" onclick="goFdtHub()">← Volver</button><button class="back-button nav-button" onclick="loadExtra('instagram',true)">Actualizar</button></div><p id="instagram-status" role="status"></p><div id="instagram-grid" class="extra-grid instagram-grid"></div></section>
+
+    <section id="album" class="screen"><div class="season-bar"><h2 id="album-title" class="section-title"></h2><button class="back-button nav-button" onclick="backScreen()">← Álbumes</button></div><div id="photo-grid" class="extra-grid photo-grid"></div></section>
+    <section id="photo" class="screen"><div id="photo-view"><img id="full-photo" alt="Fotografía del partido"><div id="photo-controls"><button class="back-button nav-button" onclick="backScreen()">← Galería</button><button class="back-button nav-button" onclick="stepPhoto(-1)">◀</button><span id="photo-count"></span><button class="back-button nav-button" onclick="stepPhoto(1)">▶</button><button id="slide-button" class="back-button nav-button" onclick="toggleSlides()">Presentación</button></div></div></section>
+    <!-- PANTALLA FDT -->
+
+    <section id="fdt" class="screen">
+
+        <h2 class="section-title">FDT</h2>
+
+        <div class="menu-grid">
+
+            <button class="menu-card nav-button"
+                    onclick="loadSeason()">
+
+                <h2>Temporada 2026 / 2027</h2>
+                <p>Jornadas, resultados y resúmenes</p>
+
+            </button>
+
+            <button class="menu-card nav-button"
+                    onclick="loadPreseason()">
+
+                <h2>Pretemporada</h2>
+                <p>Partidos amistosos y preparación</p>
+
+            </button>
+
+            <button id="standings-button" class="menu-card nav-button" onclick="showScreen('stats')"><h2>Clasificaciones y estadísticas</h2><p>Clasificación, evolución y goleadores</p></button>
+        </div>
+
+        <button class="back-button nav-button"
+                onclick="goFdtHub()">
+            ← Volver a FDT
+        </button>
+
+    </section>
+
+    <!-- PANTALLA TORNEOS -->
+
+    <section id="torneos" class="screen">
+
+        <h2 class="section-title">TORNEOS</h2>
+
+        <div class="menu-grid">
+
+            <button class="home-card nav-button tournament-banner" aria-label="MADCUP 26" onclick="loadCompetition('madcup')">
+                <img id="header-madcup" src="madcup_header.jpg" alt="MADCUP 26">
+            </button>
+
+            <button class="home-card nav-button tournament-banner" aria-label="Torneo Ávila" onclick="loadCompetition('avila')">
+                <img id="header-avila" src="avila_header.jpg" alt="Torneo Ávila">
+            </button>
+
+            <button class="menu-card nav-button"
+                    onclick="loadUpcoming()">
+
+                <h2>Próximos torneos</h2>
+                <p>Calendario y próximas competiciones</p>
+
+            </button>
+
+        </div>
+
+        <button class="back-button nav-button"
+                onclick="goFdtHub()">
+            ← Volver a FDT
+        </button>
+
+    </section>
+
+    <section id="stats" class="screen"><h2 class="section-title">Clasificaciones y estadísticas</h2><div class="menu-grid">
+    <button class="menu-card nav-button" onclick="loadStandings(null)"><h2>Clasificación</h2><p>Tabla oficial RFFM</p></button>
+    <button class="menu-card nav-button" onclick="loadEvolution()"><h2>Evolución FDT</h2><p>Posición por jornadas</p></button>
+    <button class="menu-card nav-button" onclick="loadScorers(false)"><h2>Goleadores</h2><p>Ranking general</p></button>
+    <button class="menu-card nav-button" onclick="loadScorers(true)"><h2>Goleadores FDT</h2><p>Estadísticas del equipo</p></button>
+    <button id="rffm-team-own" class="menu-card nav-button" onclick="loadTeamResults('rffm','own')"><h2>Resultados FDT</h2><p>Todos los marcadores de nuestro equipo</p></button>
+    <button id="rffm-team-rival" class="menu-card nav-button" onclick="loadTeamResults('rffm','rival')"><h2>Resultados próximo rival</h2><p>Historial del siguiente adversario</p></button></div><button class="back-button nav-button" onclick="backScreen()">← Volver</button></section>
+    <section id="scorers" class="screen"><h2 id="scorers-title" class="section-title"></h2><div class="standings-controls"><button class="back-button nav-button" onclick="backScreen()">← Volver</button><button class="back-button nav-button" onclick="loadScorers(onlyFdt)">Actualizar</button></div><p id="scorers-status"></p><div class="standings-wrap nav-button" tabindex="0"><table class="standings-table"><thead><tr><th>Pos.</th><th class="team">Jugador</th><th>Equipo</th><th>G</th><th>PJ</th><th>Pen.</th><th>Media</th></tr></thead><tbody id="scorers-rows"></tbody></table></div></section>
+    <section id="evolution" class="screen"><h2 class="section-title">Evolución FDT</h2><div class="standings-controls"><button class="back-button nav-button" onclick="backScreen()">← Volver</button><button class="back-button nav-button" onclick="loadEvolution()">Actualizar</button></div><p id="evolution-status"></p><div class="standings-wrap nav-button" tabindex="0"><div id="evolution-chart"></div><table class="standings-table"><thead><tr><th>Jornada</th><th>Posición</th><th>Puntos</th></tr></thead><tbody id="evolution-rows"></tbody></table></div></section>
+    <section id="standings" class="screen">
+      <h2 class="section-title">Clasificación RFFM</h2><p>Segunda Infantil · Grupo 10 · 2026/2027</p>
+      <div class="standings-controls"><button class="back-button nav-button" onclick="backScreen()">← Volver</button><button class="back-button nav-button" onclick="changeStanding(-1)">◀</button><select id="standing-round" class="nav-button" aria-label="Jornada" onchange="loadStandings(Number(this.value))"></select><button class="back-button nav-button" onclick="changeStanding(1)">▶</button><button class="back-button nav-button" onclick="loadStandings(standingRequest)">Actualizar</button><button class="back-button nav-button" onclick="loadStandings(null)">Actual</button></div>
+      <p id="standing-status" role="status"></p><div class="standings-wrap nav-button" tabindex="0" aria-label="Tabla de clasificación"><table class="standings-table"><thead><tr><th>Pos.</th><th class="team">Equipo</th><th>Pts</th><th>PJ</th><th>PG</th><th>PE</th><th>PP</th><th>GF</th><th>GC</th><th>DG</th></tr></thead><tbody id="standing-rows"></tbody></table></div>
+    </section>
+    <section id="matches" class="screen">
+        <div class="season-bar"><h2 class="section-title" id="competition-title">FDT · Temporada 2026 / 2027</h2>
+        <button class="back-button nav-button" onclick="backScreen()">← Volver</button>
+        <button class="back-button nav-button" onclick="refreshMatches()">Actualizar</button></div>
+        <p id="match-status" role="status"></p>
+        <div class="match-scroll">
+          <h3 class="group-title" id="played-title">Últimos partidos</h3><div id="match-grid" class="match-grid"></div>
+          <h3 class="group-title" id="pending-title">Próximos partidos</h3><div id="pending-grid" class="match-grid"></div>
+          <h3 class="group-title" id="rest-title">Jornadas de descanso</h3><div id="rest-grid" class="match-grid"></div>
+        </div>
+    </section>
+    <section id="upcoming" class="screen">
+        <div class="season-bar"><h2 class="section-title">Próximos torneos</h2>
+        <button class="back-button nav-button" onclick="backScreen()">← Volver</button>
+        <button class="back-button nav-button" onclick="loadUpcoming(true)">Actualizar</button></div>
+        <p id="upcoming-status" role="status"></p>
+        <div id="upcoming-content"></div>
+    </section>
+    <footer>
+        ◀ ▲ ▼ ▶ Navegar &nbsp;&nbsp; · &nbsp;&nbsp; OK Seleccionar
+    </footer>
+
+</main>
+<div id="pwa-player" hidden role="dialog" aria-modal="true" aria-label="Reproductor de vídeo">
+    <div id="pwa-player-toolbar">
+        <button id="pwa-video-back" type="button" onclick="pwaCloseVideo()">← Volver</button>
+        <a id="pwa-youtube-link" target="_blank" rel="noopener noreferrer">Abrir en YouTube</a>
+    </div>
+    <div id="pwa-frame-box"></div>
+    <p id="pwa-player-info">Pulsa reproducir o usa el control de pantalla completa de YouTube.</p>
+</div>
+
+<script>
+    if (navigator.userAgent.indexOf("DesfibriladorTV") !== -1) {
+        document.body.classList.add("device-tv");
+    }
+    var currentScreen = "home";
+    var currentCompetition = "jornadas";
+    var previousSection = "fdt";
+
+    function updateAppInfo(version, stamp) {
+        document.getElementById('app-version').textContent = 'Versión ' + version;
+        document.getElementById('app-updated').textContent = stamp > 0 ? 'Última actualización: ' + new Date(stamp).toLocaleString('es-ES') : 'Sin actualización registrada';
+    }
+    var videoReturn = null;
+    function rememberVideo(card) {
+        videoReturn = {screen:currentScreen, competition:currentCompetition, round:card.dataset.round || '', id:card.id || '', scroll:document.querySelector('.match-scroll').scrollTop, page:window.scrollY};
+    }
+    function updateFeatured(matches) {
+        var button = document.getElementById('featured');
+        var match = matches.filter(function(m){return m.status === 'Disputado' && m.videos && m.videos.some(function(v){return /[?&]v=[A-Za-z0-9_-]{11}/.test(v);});}).sort(function(a,b){return b.round-a.round;})[0];
+        var section=document.getElementById('featured-section');
+        if (!match) {section.hidden=true;button.hidden=true;document.getElementById('fdt-featured-empty').hidden=false;document.getElementById('fdt-featured-empty').textContent='No hay un resumen disponible.';return;}
+        document.getElementById('fdt-featured-empty').hidden=true;
+        var video = match.videos.filter(function(v){return /[?&]v=[A-Za-z0-9_-]{11}/.test(v);})[0];
+        var id = video.match(/[?&]v=([A-Za-z0-9_-]{11})/)[1];
+        document.getElementById('featured-teams').textContent = [match.home,match.away].filter(Boolean).join(' · ') || match.description || 'Jornada '+match.round;
+        var score=document.getElementById('featured-score'); score.textContent=match.score || ''; score.className='';
+        var goals=(match.score || '').match(/^(\d+)\s*-\s*(\d+)$/), home=/^FDT\b/i.test(match.home || ''), away=/^FDT\b/i.test(match.away || '');
+        if(goals && home!==away){var diff=(Number(goals[1])-Number(goals[2]))*(home?1:-1);score.className=diff>0?'win':diff<0?'loss':'draw';}
+        document.getElementById('featured-meta').textContent=['Jornada '+match.round,match.date].filter(Boolean).join(' · ');
+        var parts=(match.date || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); var age=parts?Date.now()-new Date(+parts[3],+parts[2]-1,+parts[1]).getTime():NaN;
+        document.getElementById('featured-new').hidden=!(age>=0 && age<72*3600000);
+        var img=button.querySelector('img'); img.onerror=function(){img.onerror=null;img.src='fdt.webp';};img.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
+        button.onclick=function(){rememberVideo(button);pwaRoute('desfibrilador://video?id='+id);};section.hidden=false;button.hidden=false;
+    }
+    function clearSkeletons(){document.querySelectorAll('.skeleton').forEach(function(e){e.remove();});}
+    function showSkeletons(){var grid=document.getElementById('match-grid');if(!grid.children.length && !document.getElementById('pending-grid').children.length && !document.getElementById('rest-grid').children.length){for(var i=0;i<3;i++){var e=document.createElement('div');e.className='skeleton';e.setAttribute('aria-hidden','true');grid.appendChild(e);}}}
+    function setTournamentHeader(key, url) { /* V8.4: fixed local artwork */ }
+    function showScreen(id) {
+        if(id === "fdt-hub") id = "home";
+        if(!document.getElementById(id)) return;
+
+        var screens = document.querySelectorAll(".screen");
+
+        screens.forEach(function(screen) {
+            screen.classList.remove("active");
+        });
+
+        document.getElementById(id).classList.add("active");
+
+        currentScreen = id;
+        document.body.classList.toggle("home-mode", id === "home");
+        document.body.classList.toggle("season-mode", id === "matches" || id === "upcoming" || id === "team-results" || id === "match-preview");
+        window.scrollTo(0,0);
+
+        if (id === "fdt" || id === "torneos" || id === "marco" || id === "instagram") {
+            previousSection = id;
+        }
+
+        var first = Array.from(document.querySelectorAll("#" + id + " .nav-button")).find(function(e){return !e.disabled && e.getClientRects().length > 0;});
+
+        if (first) {
+            first.focus();
+        }
+        if(id==="home"){
+            setTimeout(function(){if(currentScreen==="home")previewMenu("rffm");},80);
+        }
+    }
+
+    function goHome() {
+        showScreen("home");
+
+    }
+
+    function goFdtHub() {
+        showScreen("fdt-hub");
+        var button = document.getElementById(previousSection + "-button");
+        if (button) button.focus();
+    }
+
+    function openPage(url) {
+
+        if (window.AndroidTV && AndroidTV.openPage) {
+            AndroidTV.openPage(url);
+        } else {
+            window.location.href = url;
+        }
+    }
+
+    function backScreen() {
+        if (currentScreen === "match-preview") {
+            showScreen("home");
+            document.getElementById("pv-card-"+previewFed).focus();
+            return true;
+        }
+        if (currentScreen === "team-results" && previewFromResults) {
+            previewFromResults=false;
+            teamResultsToken++;
+            showScreen("match-preview");
+            restorePreviewPanels();
+            var previewRivalButton=document.getElementById("pv-rival");
+            if(!previewRivalButton.disabled)previewRivalButton.focus();
+            pwaRoute("desfibrilador://team-results-cancel");
+            return true;
+        }
+        if (currentScreen === "team-results") {
+            teamResultsToken++;
+            showScreen("stats");
+            var resultButton=document.getElementById(teamResultsFed+"-team-"+teamResultsMode);
+            if(resultButton)resultButton.focus();
+            pwaRoute("desfibrilador://team-results-cancel");
+            return true;
+        }
+        if (["fdt","torneos","marco","instagram"].includes(currentScreen)) {goFdtHub();return true;}
+        if(["standings","scorers","evolution"].includes(currentScreen)){showScreen("stats");return true;}
+        if(currentScreen === "stats"){showScreen("fdt");document.getElementById("standings-button").focus();return true;}
+        if (currentScreen === "photo") { stopSlides(); showScreen("album"); var thumb=document.getElementById("pic-"+photoIndex); if(thumb)thumb.focus(); return true; }
+        if (currentScreen === "album") { showScreen("marco"); var card=document.getElementById("album-"+albumIndex); if(card)card.focus(); return true; }
+        if (currentScreen === "upcoming") { showScreen("torneos"); return true; }
+        if (currentScreen === "matches") { showScreen(isTournament() ? "torneos" : "fdt"); return true; }
+        if (currentScreen !== "home") { goHome(); return true; }
+        return false;
+    }
+    function loadUpcoming(force) {
+        showScreen("upcoming");
+        document.getElementById("upcoming-status").textContent = "Cargando próximos torneos…";
+        pwaRoute("desfibrilador://upcoming" + (force ? "?refresh=1" : ""));
+    }
+    function showUpcomingError(message) {
+        document.getElementById("upcoming-status").textContent = "No se pudo actualizar: " + message;
+    }
+    function renderUpcoming(sections) {
+        var root = document.getElementById("upcoming-content");
+        var oldScroll = root.scrollTop;
+        root.textContent = "";
+        sections.forEach(function(blocks) {
+            var card = document.createElement("article");
+            card.className = "upcoming-card";
+            blocks.forEach(function(block) {
+                if (block.image) {
+                    var img = document.createElement("img");
+                    img.src = block.image; img.alt = "Cartel del torneo"; img.loading = "lazy";
+                    card.appendChild(img);
+                } else if (block.text) {
+                    var p = document.createElement("p"); p.textContent = block.text; card.appendChild(p);
+                }
+            });
+            root.appendChild(card);
+        });
+        root.scrollTop = oldScroll;
+        document.getElementById("upcoming-status").textContent = "Información de Google Sites";
+    }
+    function isTournament() { return currentCompetition === "madcup" || currentCompetition === "avila"; }
+    function loadSeason() { loadCompetition("jornadas"); }
+    function loadPreseason() { loadCompetition("pretemporada"); }
+    function refreshMatches() { loadCompetition(currentCompetition, true); }
+    function loadCompetition(competition, force) {
+        var preseason = competition === "pretemporada";
+        if (currentCompetition !== competition || currentScreen !== "matches") {
+            ["match-grid", "pending-grid", "rest-grid"].forEach(function(id) {
+                document.getElementById(id).textContent = "";
+            });
+            ["played-title", "pending-title", "rest-title"].forEach(function(id) {
+                document.getElementById(id).hidden = true;
+            });
+            document.querySelector(".match-scroll").scrollTop = 0;
+            lastRound = "";
+        }
+        currentCompetition = competition;
+        document.getElementById("competition-title").textContent = {jornadas:"FDT · Temporada 2026 / 2027", pretemporada:"FDT · Pretemporada 2026 / 2027", madcup:"MADCUP 26", avila:"Torneo Ávila"}[competition];
+        document.getElementById("played-title").textContent = isTournament() ? "Partidos disputados" : preseason ? "Partidos amistosos" : "Últimos partidos";
+        showScreen("matches");
+        document.getElementById("match-status").textContent = isTournament() ? "Cargando partidos desde Google Sites…" : preseason ? "Cargando amistosos desde Google Sites…" : "Cargando jornadas desde Google Sites…";
+        showSkeletons();
+        pwaRoute("desfibrilador://" + competition + (force ? "?refresh=1" : ""));
+    }
+    function showMatchError(message) {
+        clearSkeletons();
+        document.getElementById("match-status").textContent = "No se pudo actualizar: " + message;
+    }
+    function renderMatches(matches) {
+        var grid = document.getElementById("match-grid");
+        var selected = document.activeElement && document.activeElement.dataset.round;
+        var scroll = document.querySelector('.match-scroll');
+        var oldScroll = scroll.scrollTop;
+        var pending = document.getElementById('pending-grid'), rest = document.getElementById('rest-grid');
+        [grid,pending,rest].forEach(function(g){g.textContent='';});
+        matches.sort(function(a,b) {
+            var order = {Disputado:0, Pendiente:1, Descanso:2};
+            return order[a.status]-order[b.status] || (isTournament() ? a.round-b.round : 0) || (a.status === "Pendiente" ? a.round-b.round : b.round-a.round);
+        });
+        matches.forEach(function(m) {
+            var card = document.createElement("button");
+            card.className = "menu-card match-card nav-button";
+            card.dataset.round = m.round;
+            function add(tag, text) { var el = document.createElement(tag); el.textContent = text; card.appendChild(el); }
+            var id = m.videos.length ? (m.videos[0].match(/[?&]v=([A-Za-z0-9_-]{11})/) || [])[1] : null;
+            if (id) {
+                var img = document.createElement("img");
+                img.className = "thumbnail"; img.loading = "lazy"; img.decoding = "async";
+                img.alt = "Miniatura del resumen";
+                var sources = ["maxresdefault.jpg", "sddefault.jpg", "hqdefault.jpg"];
+                var next = 0;
+                function nextThumb() {
+                    if (next < sources.length) img.src = "https://i.ytimg.com/vi/" + id + "/" + sources[next++];
+                    else { img.onerror = null; img.onload = null; img.src = isTournament() ? (m.image || "torneos.webp") : "fdt.webp"; }
+                }
+                img.onerror = nextThumb;
+                img.onload = function() { if (img.naturalWidth <= 120 && next < sources.length) nextThumb(); };
+                nextThumb(); card.appendChild(img);
+            }
+            if (!id && isTournament() && m.image) {
+                var provisional = document.createElement("img");
+                provisional.className = "thumbnail"; provisional.loading = "lazy"; provisional.decoding = "async";
+                provisional.alt = "Miniatura provisional del partido";
+                provisional.onerror = function() { provisional.onerror = null; provisional.src = "torneos.webp"; };
+                provisional.src = m.image;
+                card.appendChild(provisional);
+            }
+            if (isTournament()) {
+                add("h2", [m.phase, "Partido " + m.round, m.date].filter(Boolean).join(" · "));
+            } else add("h2", (currentCompetition === "pretemporada" ? "Amistoso" : "Jornada " + m.round) + " · " + m.date);
+            var info = document.createElement("div"); info.className = "match-info";
+            var shieldUrl = isTournament() ? m.shield : m.image;
+            if (shieldUrl) {
+                var shield = document.createElement("img"); shield.className = "rival-shield"; shield.loading = "lazy";
+                shield.alt = "Escudo rival";
+                shield.onerror = function() { shield.style.display = "none"; };
+                shield.src = shieldUrl; info.appendChild(shield);
+            }
+            var details = document.createElement("div"); details.className = "match-details";
+            function detail(tag, value) { var el = document.createElement(tag); el.textContent = value; details.appendChild(el); return el; }
+            detail("p", m.home || m.description || m.status);
+            if (m.score) {
+                var marker = detail("strong", m.score);
+                var goals = m.score.match(/^(\d+)\s*-\s*(\d+)$/);
+                var team = (m.team || "FDT").toUpperCase();
+                var homeFdt = isTournament() ? (m.home || "").toUpperCase().indexOf(team) !== -1 : /^FDT\b/i.test(m.home || "");
+                var awayFdt = isTournament() ? (m.away || "").toUpperCase().indexOf(team) !== -1 : /^FDT\b/i.test(m.away || "");
+                if (goals && homeFdt !== awayFdt) {
+                    var diff = (Number(goals[1]) - Number(goals[2])) * (homeFdt ? 1 : -1);
+                    marker.className = diff > 0 ? "win" : diff < 0 ? "loss" : "draw";
+                }
+                detail("p", m.away);
+            }
+            if (isTournament() && !m.score && m.away) {
+                detail("strong", "– : –");
+                detail("p", m.away);
+            }
+            if ((currentCompetition === "pretemporada" || (isTournament() && m.status === "Disputado")) && !m.score) {
+                detail("p", "Sin resultado publicado");
+            }
+            info.appendChild(details); card.appendChild(info);
+            add("p", m.videos.length ? "▶ Ver vídeo" : isTournament() ? (m.status === "Pendiente" ? "Pendiente de disputar" : "Disputado · Resumen pendiente") : m.status + " · Sin vídeo");
+            card.lastChild.className = "video-label " + (m.videos.length ? "available" : "waiting");
+            card.onclick = function() { lastRound = m.round; if (id || m.videos.length) rememberVideo(card); if (id) pwaRoute("desfibrilador://video?id=" + id); else if (m.videos.length) openPage(m.videos[0]); };
+            (m.status === "Pendiente" ? pending : m.status === "Descanso" ? rest : grid).appendChild(card);
+        });
+        document.getElementById("match-status").textContent = matches.length + (isTournament() ? " partidos" : currentCompetition === "pretemporada" ? " partidos amistosos" : " jornadas");
+        [[grid,'played-title'],[pending,'pending-title'],[rest,'rest-title']].forEach(function(pair){document.getElementById(pair[1]).hidden = !pair[0].children.length;});
+        if (currentScreen === "matches") {
+            var target = selected ? document.querySelector('#matches [data-round="'+selected+'"]') : null;
+            if (!target && !document.activeElement.dataset.round) target = grid.querySelector('button') || pending.querySelector('button') || rest.querySelector('button');
+            if (target) {target.focus({preventScroll:true}); scroll.scrollTop = selected ? oldScroll : 0;}
+        }
+    }
+    function restoreMatchFocus() {
+        var saved=videoReturn; videoReturn=null;
+        if(!saved || saved.screen!==currentScreen) return;
+        if(currentScreen==='matches' && saved.competition!==currentCompetition) return;
+        var card=saved.id ? document.getElementById(saved.id) : Array.from(document.querySelectorAll('#matches [data-round]')).find(function(e){return e.dataset.round===saved.round;});
+        if(card && card.getClientRects().length) card.focus({preventScroll:true});
+        if(currentScreen==='matches') document.querySelector('.match-scroll').scrollTop=saved.scroll;
+        else window.scrollTo(0,saved.page);
+    }
+    var albums=[], albumIndex=0, photoIndex=0, slideTimer=null, touchStart=0;
+    function loadExtra(key,force){showScreen(key);document.getElementById(key+'-status').textContent='Cargando desde Google Sites…';pwaRoute('desfibrilador://'+key+(force?'?refresh=1':''));}
+    function showExtraError(message){document.getElementById(currentScreen+'-status').textContent='No se pudo actualizar: '+message;}
+    function extraImage(url,cls){var img=document.createElement('img');img.className=cls||'';img.loading='lazy';img.decoding='async';img.src=url;img.alt='';return img;}
+    function renderExtra(key,data){var grid=document.getElementById(key+'-grid'), selected=document.activeElement.id;grid.textContent='';if(key==='marco')albums=data;data.forEach(function(item,i){var card=document.createElement('button');card.className='menu-card nav-button extra-card';card.id=key==='marco'?'album-'+i:'reel-'+item.id;var cover=extraImage(key==='marco'?item.photos[0]:'https://i.ytimg.com/vi/'+item.id+'/hqdefault.jpg','cover');card.appendChild(cover);var info=document.createElement('div');info.className='extra-info';if(item.shield)info.appendChild(extraImage(item.shield));var label=document.createElement('span');label.textContent=key==='marco'?item.name+' · '+item.photos.length+' fotografías':item.title;info.appendChild(label);card.appendChild(info);card.onclick=function(){if(key==='marco')openAlbum(i);else{videoReturn={screen:'instagram',id:card.id,page:window.scrollY};pwaRoute('desfibrilador://video?id='+item.id);}};grid.appendChild(card);});document.getElementById(key+'-status').textContent=data.length+(key==='marco'?' álbumes':' vídeos');var target=document.getElementById(selected);if(target&&grid.contains(target))target.focus();}
+    function openAlbum(i){albumIndex=i;var album=albums[i];document.getElementById('album-title').textContent=album.name;var grid=document.getElementById('photo-grid');grid.textContent='';album.photos.forEach(function(url,j){var b=document.createElement('button');b.className='nav-button';b.id='pic-'+j;b.appendChild(extraImage(url));b.onclick=function(){photoIndex=j;showScreen('photo');updatePhoto();};grid.appendChild(b);});showScreen('album');}
+    function updatePhoto(){var photos=albums[albumIndex].photos;document.getElementById('full-photo').src=photos[photoIndex];document.getElementById('photo-count').textContent=(photoIndex+1)+' / '+photos.length;}
+    function stepPhoto(n){var count=albums[albumIndex].photos.length;photoIndex=(photoIndex+n+count)%count;updatePhoto();}
+    function stopSlides(){clearInterval(slideTimer);slideTimer=null;document.getElementById('slide-button').textContent='Presentación';}
+    function toggleSlides(){if(slideTimer){stopSlides();return;}slideTimer=setInterval(function(){stepPhoto(1);},5000);document.getElementById('slide-button').textContent='Pausar';}
+    document.getElementById('full-photo').addEventListener('touchstart',function(e){touchStart=e.changedTouches[0].clientX;},{passive:true});document.getElementById('full-photo').addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-touchStart;if(Math.abs(dx)>50)stepPhoto(dx<0?1:-1);},{passive:true});
+    var lastRound = '';
+    function moveFocus(direction) {
+
+        var buttons = Array.from(
+            document.querySelectorAll(
+                "#" + currentScreen + " .nav-button"
+            )
+        ).filter(function(e){return !e.disabled && e.getClientRects().length>0;});
+
+        var active = document.activeElement;
+
+        if (buttons.indexOf(active) === -1) {
+            if (buttons.length) buttons[0].focus();
+            return;
+        }
+
+        var rect = active.getBoundingClientRect();
+
+        var x = rect.left + rect.width / 2;
+        var y = rect.top + rect.height / 2;
+
+        var best = null;
+        var bestScore = Infinity;
+
+        buttons.forEach(function(button) {
+
+            if (button === active) return;
+
+            var r = button.getBoundingClientRect();
+
+            var dx = r.left + r.width / 2 - x;
+            var dy = r.top + r.height / 2 - y;
+
+            var primary;
+            var secondary;
+
+            if (direction === "ArrowRight") {
+                primary = dx;
+                secondary = Math.abs(dy);
+            }
+
+            if (direction === "ArrowLeft") {
+                primary = -dx;
+                secondary = Math.abs(dy);
+            }
+
+            if (direction === "ArrowDown") {
+                primary = dy;
+                secondary = Math.abs(dx);
+            }
+
+            if (direction === "ArrowUp") {
+                primary = -dy;
+                secondary = Math.abs(dx);
+            }
+
+            if (primary <= 5) return;
+
+            var score = primary + secondary * 4;
+
+            if (score < bestScore) {
+                bestScore = score;
+                best = button;
+            }
+
+        });
+
+        if (best) {
+            if (currentScreen === 'home' && document.body.classList.contains('device-tv')) {
+                best.focus({preventScroll:true});
+                if (best.id === 'featured') window.scrollTo(0,0);
+                else if (best.getBoundingClientRect().bottom > window.innerHeight || best.getBoundingClientRect().top < 0) best.scrollIntoView({block:'nearest'});
+            } else best.focus();
+        } else if (currentScreen === 'home' && direction === 'ArrowUp') window.scrollTo(0,0);
+    }
+
+    document.addEventListener("keydown", function(e) {
+
+        if ([
+            "ArrowLeft",
+            "ArrowRight",
+            "ArrowUp",
+            "ArrowDown"
+        ].indexOf(e.key) !== -1) {
+
+            e.preventDefault();
+            if (currentScreen === "match-preview" && document.activeElement === document.getElementById("preview-scroll")) {
+                var sc=document.activeElement, dy=e.key==="ArrowDown"?1:e.key==="ArrowUp"?-1:0;
+                if ((dy>0 && sc.scrollTop+sc.clientHeight<sc.scrollHeight-2)||(dy<0&&sc.scrollTop>0)) {
+                    sc.scrollBy(0,dy*Math.max(100,sc.clientHeight*.65));return;
+                }
+            }
+            if (currentScreen === "team-results" && document.activeElement === document.getElementById("team-results-scroll")) {
+                var sc=document.activeElement, dx=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0, dy=e.key==="ArrowDown"?1:e.key==="ArrowUp"?-1:0;
+                if ((dx>0 && sc.scrollLeft+sc.clientWidth<sc.scrollWidth-2)||(dx<0&&sc.scrollLeft>0)||(dy>0 && sc.scrollTop+sc.clientHeight<sc.scrollHeight-2)||(dy<0&&sc.scrollTop>0)) {
+                    sc.scrollBy(dx*Math.max(100,sc.clientWidth*.55),dy*Math.max(100,sc.clientHeight*.65));return;
+                }
+            }
+            if (currentScreen === "upcoming" && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+                var content = document.getElementById("upcoming-content");
+                content.scrollBy(0, (e.key === "ArrowDown" ? 1 : -1) * Math.max(100, content.clientHeight * 0.65));
+                return;
+            }
+            moveFocus(e.key);
+            return;
+        }
+
+        if (e.key === "Enter" ||
+            e.key === "Select" ||
+            e.keyCode === 23) {
+
+            var active = document.activeElement;
+
+            if (active &&
+                active.classList.contains("nav-button")) {
+
+                e.preventDefault();
+
+                if (!e.repeat) active.click();
+            }
+        }
+
+        if (e.key === "Escape" ||
+            e.key === "Backspace" ||
+            e.key === "GoBack") {
+
+            if (currentScreen !== "home") {
+                e.preventDefault();
+                backScreen();
+            }
+        }
+
+    });
+
+    window.addEventListener("load", function() {
+
+        pwaRefreshHome();
+
+    });
+
+
+    var standingRequest=null;
+    var standingDisplayed=null;
+    function loadStandings(round){
+        if(currentScreen!=='standings')showScreen('standings');
+        standingRequest=round;
+        var select=document.getElementById('standing-round');
+        if(round!==null)select.value=String(round);
+        document.getElementById('standing-status').textContent='Consultando RFFM'+(round===null?'':' · Jornada '+round)+'…'+(standingDisplayed===null?'':' (tabla visible: jornada '+standingDisplayed+')');
+        pwaRoute('desfibrilador://standings'+(round===null?'':'?round='+round));
+    }
+    function changeStanding(delta){var s=document.getElementById('standing-round');var i=s.selectedIndex+delta;if(i>=0&&i<s.options.length)loadStandings(Number(s.options[i].value));}
+    function standingsError(message){
+        if(currentScreen!=='standings')return;
+        document.getElementById('standing-status').textContent='No se pudo actualizar: '+message+(standingDisplayed===null?'':' · Tabla visible: jornada '+standingDisplayed);
+    }
+    function renderStandings(data,cached){
+        if(currentScreen!=='standings'||(standingRequest!==null&&Number(data.round)!==standingRequest))return;
+        standingDisplayed=Number(data.round);
+        var select=document.getElementById('standing-round');select.textContent='';
+        data.rounds.forEach(function(r){var o=document.createElement('option');o.value=r.codjornada;o.textContent='Jornada '+r.nombre;select.appendChild(o);});select.value=String(data.round);
+        var body=document.getElementById('standing-rows');body.textContent='';
+        data.rows.forEach(function(r){var tr=document.createElement('tr');if(r.ours)tr.className='ours';
+          function cell(value){var td=document.createElement('td');td.textContent=value;tr.appendChild(td);return td;}
+          cell(r.posicion);var team=cell('');team.className='team';team.appendChild(document.createTextNode(r.name));
+          ['puntos','jugados','ganados','empatados','perdidos','goles_a_favor','goles_en_contra'].forEach(function(k){cell(r[k]);});cell(Number(r.goles_a_favor)-Number(r.goles_en_contra));body.appendChild(tr);
+        });document.getElementById('standing-status').textContent=(cached?'Datos guardados · ':'Fuente: RFFM · ')+ 'Jornada '+data.round+' · '+new Date(data.stamp).toLocaleString('es-ES');
+    }
+document.addEventListener('keydown',function(e){if(['standings','scorers','evolution'].includes(currentScreen)&&document.activeElement===document.querySelector('#'+currentScreen+' .standings-wrap')&&['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].indexOf(e.key)>=0){var el=document.activeElement;var dx=e.key==='ArrowRight'?100:e.key==='ArrowLeft'?-100:0;var dy=e.key==='ArrowDown'?80:e.key==='ArrowUp'?-80:0;if((dy>0&&el.scrollTop+el.clientHeight<el.scrollHeight-1)||(dy<0&&el.scrollTop>0)||(dx>0&&el.scrollLeft+el.clientWidth<el.scrollWidth-1)||(dx<0&&el.scrollLeft>0)){el.scrollBy(dx,dy);e.preventDefault();e.stopImmediatePropagation();}}},true);
+var onlyFdt=false;
+function loadScorers(ours){onlyFdt=ours;showScreen('scorers');document.getElementById('scorers-title').textContent=ours?'Goleadores FDT':'Goleadores RFFM';document.getElementById('scorers-rows').textContent='';document.getElementById('scorers-status').textContent='Consultando RFFM…';pwaRoute('desfibrilador://scorers');}
+function statsError(message){document.getElementById(currentScreen+'-status').textContent='No se pudo actualizar: '+message+' · Si hay datos visibles, son los últimos disponibles.';}
+function statsRow(body,values,ours){var tr=document.createElement('tr');if(ours)tr.className='ours';values.forEach(function(v,i){var td=document.createElement('td');td.textContent=v;if(i===1)td.className='team';tr.appendChild(td);});body.appendChild(tr);}
+function renderScorers(data,cached){var body=document.getElementById('scorers-rows');body.textContent='';var rows=data.rows.filter(function(r){return !onlyFdt||r.ours;}).sort(function(a,b){return Number(b.goals)-Number(a.goals);});var rank=0;rows.forEach(function(r,i){if(i===0||Number(r.goals)!==Number(rows[i-1].goals))rank=i+1;statsRow(body,[rank,r.name,r.team,r.goals,r.played,r.penalties,r.average],r.ours);});document.getElementById('scorers-status').textContent=(cached?'Datos guardados':'Fuente: RFFM')+' · '+rows.length+' jugadores · '+rows.reduce(function(s,r){return s+Number(r.goals);},0)+' goles · '+new Date(data.stamp).toLocaleString('es-ES');}
+function loadEvolution(){showScreen('evolution');document.getElementById('evolution-status').textContent='Consultando jornadas RFFM… Puede tardar.';pwaRoute('desfibrilador://evolution');}
+function renderEvolution(data,cached){var rows=data.rows.slice().sort(function(a,b){return a.round-b.round;});var body=document.getElementById('evolution-rows');body.textContent='';rows.forEach(function(r){statsRow(body,[r.round,r.position,r.points],false);});var max=Math.max.apply(null,rows.map(function(r){return Number(r.teams);}).concat([2]));var w=640,h=230,last=Math.max.apply(null,rows.map(function(r){return Number(r.round);}).concat([2]));var x=function(r){return 35+(r-1)*570/(last-1);},y=function(p){return 20+(p-1)*180/(max-1);};var svg='<svg viewBox="0 0 640 230" width="100%" style="max-height:42vh" role="img" aria-label="Evolución de posición">';for(var i=1;i<=max;i++){svg+='<path d="M35 '+y(i)+' H605" stroke="#35465b"/><text x="8" y="'+(y(i)+4)+'" fill="#a7b5c8" font-size="11">'+i+'</text>';}rows.forEach(function(r,i){var a=rows[i-1];if(a&&Number(r.round)===Number(a.round)+1)svg+='<path d="M'+x(a.round)+' '+y(a.position)+' L'+x(r.round)+' '+y(r.position)+'" stroke="#73d99a" stroke-width="3"/>';svg+='<circle cx="'+x(r.round)+'" cy="'+y(r.position)+'" r="4" fill="#73d99a"/><text x="'+x(r.round)+'" y="220" text-anchor="middle" fill="white" font-size="10">'+Number(r.round)+'</text>';});document.getElementById('evolution-chart').innerHTML=svg+'</svg>';document.getElementById('evolution-status').textContent=(cached?'Datos guardados':'Fuente: RFFM')+' · '+new Date(data.stamp).toLocaleString('es-ES')+(data.missing.length?' · Jornadas no disponibles: '+data.missing.join(', '):'');}
+    function ffcmNote(parent,message,cls){var p=document.createElement('p');p.className=cls||'ffcm-legend';p.textContent=message;parent.appendChild(p);}
+    // V10.3: presentación común, fuentes y cachés separadas.
+    var teamResultsFed='rffm',teamResultsMode='own',teamResultsToken=0,teamResultsHasData=false;
+    function trEl(id){return document.getElementById(id);}
+    function teamResultsName(){return 'FDT';}
+    function loadTeamResults(fed,mode,force){
+        if(fed!=='rffm'||!['own','rival'].includes(mode))return;
+        var same=currentScreen==='team-results'&&fed===teamResultsFed&&mode===teamResultsMode;
+        teamResultsFed=fed;teamResultsMode=mode;teamResultsToken++;
+        if(!same){teamResultsHasData=false;var root=trEl('team-results-scroll');root.textContent='';root.scrollTop=0;root.scrollLeft=0;}
+        trEl('team-results-title').textContent=mode==='own'?'Resultados '+teamResultsName():'Resultados próximo rival';
+        trEl('team-results-switch').textContent=mode==='own'?'Próximo rival':'Resultados '+teamResultsName();
+        trEl('team-results-status').textContent='Consultando '+fed.toUpperCase()+'…';
+        if(currentScreen!=='team-results')showScreen('team-results');
+        pwaRoute('desfibrilador://team-results?fed='+fed+'&token='+teamResultsToken+(force?'&refresh=1':''));
+    }
+    function teamResultsProgress(token,message){
+        if(currentScreen==='team-results'&&token===teamResultsToken)trEl('team-results-status').textContent=(teamResultsHasData?'Mostrando datos guardados · ':'')+message;
+    }
+    function teamResultsError(token,message){
+        if(currentScreen==='team-results'&&token===teamResultsToken)trEl('team-results-status').textContent=(teamResultsHasData?'Mostrando datos anteriores. ':'')+'No se pudo actualizar: '+message;
+    }
+    function teamResultsReceive(token,data,saved){
+        if(currentScreen!=='team-results'||token!==teamResultsToken)return;
+        teamResultsHasData=true;
+        var root=trEl('team-results-scroll'), oldY=root.scrollTop,oldX=root.scrollLeft;root.textContent='';
+        var status=saved?'Datos guardados · Consultando…':'Fuente: '+teamResultsFed.toUpperCase();
+        if(data.historyNote)status=data.calendarSaved?data.historyNote:status+' · '+data.historyNote;
+        if(data.calendarSaved)status+=' · Calendario guardado';
+        if(data.missing&&data.missing.length)status+=' · Jornadas no disponibles: '+data.missing.join(', ');
+        if(data.stale&&data.stale.length&&!data.historyNote)status+=' · Jornadas guardadas: '+data.stale.join(', ');
+        trEl('team-results-status').textContent=status;
+        var next=data.next, mode=teamResultsMode, banner=document.createElement('div');banner.className='team-result-line';
+        var title=document.createElement('h3'), subtitle=document.createElement('p');
+        if(next){
+            title.textContent=(mode==='rival'?'Rival: ':'Próximo rival: ')+next.team;
+            subtitle.textContent='Jornada '+next.round+' · '+next.date+' · '+next.home+' – '+next.away;
+            if(next.uncertain||saved||data.nextUncertain)subtitle.textContent+=' · Por confirmar (datos guardados o incompletos)';
+        } else {
+            title.textContent='Próximo rival no disponible';
+            subtitle.textContent='No se ha podido identificar un partido futuro publicado.';
+        }
+        banner.appendChild(title);banner.appendChild(subtitle);root.appendChild(banner);
+        var rows=mode==='own'?(data.own||[]):(data.rival||[]);
+        if(mode==='rival'&&!next){return;}
+        if(!rows.length){ffcmNote(root,'No hay resultados disputados disponibles en los datos recibidos.','ffcm-legend');return;}
+        var stats={G:0,E:0,P:0,gf:0,ga:0};
+        rows.forEach(function(r){if(r.outcome in stats)stats[r.outcome]++;stats.gf+=Number(r.gf)||0;stats.ga+=Number(r.ga)||0;});
+        var chips=document.createElement('div');chips.className='team-result-chips';
+        [['PJ',rows.length],['G',stats.G],['E',stats.E],['P',stats.P],['GF',stats.gf],['GC',stats.ga]].forEach(function(x){
+            var e=document.createElement('span');e.className='team-result-chip'+(['G','E','P'].includes(x[0])?' outcome-'+x[0].toLowerCase():'');
+            e.textContent=x[0]+' '+x[1];chips.appendChild(e);
+        });root.appendChild(chips);
+        ffcmNote(root,'Balance de partidos disponibles. Marcador desde la perspectiva de '+(mode==='own'?teamResultsName():next.team)+'. G = victoria · E = empate · P = derrota.');
+        var table=document.createElement('table');table.className='ffcm-table';
+        var head=document.createElement('thead'), tr=document.createElement('tr');
+        ['Jornada','Fecha','Rival','Campo','Marcador',''].forEach(function(v,i){var th=document.createElement('th');th.textContent=v;if(i===2)th.className='team';tr.appendChild(th);});
+        head.appendChild(tr);table.appendChild(head);
+        var body=document.createElement('tbody');
+        rows.forEach(function(r){var tr=document.createElement('tr');[r.round,r.date,r.rival,r.venue,r.score,r.outcome].forEach(function(v,i){var td=document.createElement('td');td.textContent=v===undefined?'—':String(v);if(i===2)td.className='team';if(i>=4)td.className='outcome-'+String(r.outcome).toLowerCase();tr.appendChild(td);});body.appendChild(tr);});
+        table.appendChild(body);root.appendChild(table);root.scrollTop=oldY;root.scrollLeft=oldX;
+    }
+
+
+    // V10.5 · la tarjeta se actualiza sin modificar la pantalla inicial.
+    var previewFed='rffm', previewFromResults=false;
+    var previewState={rffm:{token:0,last:0,header:null,busy:false,panels:{}}};
+    function pv(id){return document.getElementById(id);}
+    function pvEl(tag,txt,cls){
+        var e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e;
+    }
+    function pvDate(s){return String(s||'').replace(/-/g,'/');}
+    function pvToday(){var d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();}
+    function pvDateKey(s){var m=String(s||'').match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);return m?+m[3]*10000+ +m[2]*100+ +m[1]:0;}
+    function pvTeam(fed){return 'FDT';}
+    function pvValid(h){return h&&h.next&&pvDateKey(h.next.date)>=pvToday();}
+    function pvRival(h){return h.next.homeId===h.teamId?h.next.away:h.next.home;}
+    function previewMenu(fed){
+        var s=previewState[fed];
+        if(s.busy||Date.now()-s.last<120000&&pvValid(s.header))return;
+        requestPreview(fed,false,false);
+    }
+    function requestPreview(fed,detail,force){
+        if(fed!=='rffm')return;
+        var s=previewState[fed];s.token++;s.busy=true;
+        if(detail&&currentScreen==='match-preview'){
+            s.panels={};
+            pv('preview-status').textContent='Consultando '+fed.toUpperCase()+'…';
+            ['standings','history','meeting','scorers'].forEach(function(k){var e=pv('pv-'+k);e.hidden=true;e.textContent='';});
+        }
+        var card=pv('pv-card-'+fed);
+        if(!pvValid(s.header))card.querySelector('.pv-note').textContent='Consultando calendario…';
+        return pwaRoute('desfibrilador://match-preview?fed='+fed+'&token='+s.token+(detail?'&detail=1':'')+(force?'&refresh=1':''));
+    }
+    function openMatchPreview(fed){
+        if(fed!=='rffm')return;
+        previewFed=fed;previewFromResults=false;
+        pv('preview-title').textContent='Previa · '+pvTeam(fed);
+        pv('pv-hero').textContent='';
+        ['standings','history','meeting','scorers'].forEach(function(k){pv('pv-'+k).hidden=true;pv('pv-'+k).textContent='';});
+        pv('pv-rival').disabled=true;
+        showScreen('match-preview');pv('preview-scroll').scrollTop=0;
+        var state=previewState[fed];
+        if(pvValid(state.header))renderPreviewHero(state.header);
+        else pv('pv-hero').appendChild(pvEl('p','Buscando el próximo encuentro…'));
+        requestPreview(fed,true,false);
+    }
+    function openPreviewResults(){
+        if(!pvValid(previewState[previewFed].header))return;
+        previewFromResults=true;
+        loadTeamResults(previewFed,'rival',false);
+    }
+    function renderPreviewCard(fed,h){
+        var card=pv('pv-card-'+fed),m=h.next;
+        card.querySelector('.pv-label').textContent=m?'PRÓXIMO PARTIDO · JORNADA '+m.round:'PRÓXIMO PARTIDO';
+        card.querySelector('.pv-card-match').textContent=m?m.home+'  –  '+m.away:'Próximo encuentro no disponible';
+        card.querySelector('.pv-note').textContent=(m?pvDate(m.date)+(m.time?' · '+m.time:'')+' · ':'')+(h.note||fed.toUpperCase());
+        ['home','away'].forEach(function(side){
+            var img=card.querySelector('.pv-card-'+side),src=m&&m[side+'Shield'];
+            if(!img)return;
+            if(typeof src==='string'&&(src.indexOf('https://')===0)){
+                img.hidden=false;img.onerror=function(){img.hidden=true;};img.src=src;
+            }else{img.hidden=true;img.removeAttribute('src');}
+        });
+    }
+    function renderPreviewHero(h){
+        var box=pv('pv-hero'),m=h.next;box.textContent='';
+        pv('pv-rival').disabled=!pvValid(h);
+        if(!m){box.appendChild(pvEl('p','No se ha podido identificar un próximo partido publicado.'));return;}
+        box.appendChild(pvEl('span','JORNADA '+m.round,'pv-label'));
+        var duo=pvEl('div',undefined,'pv-duel');
+        function club(name,shield,side){
+            var cell=pvEl('div',undefined,'pv-club');
+            if(typeof shield==='string'&&(shield.indexOf('https://')===0)){
+                var img=document.createElement('img');img.alt='';img.onerror=function(){img.hidden=true;};img.src=shield;cell.appendChild(img);
+            }
+            cell.appendChild(pvEl('span',name));cell.appendChild(pvEl('small',side));return cell;
+        }
+        duo.appendChild(club(m.home,m.homeShield,'Local'));duo.appendChild(pvEl('span','VS','pv-vs'));duo.appendChild(club(m.away,m.awayShield,'Visitante'));box.appendChild(duo);
+        box.appendChild(pvEl('strong',pvDate(m.date)+(m.time?' · '+m.time:'')));
+        if(m.venue)box.appendChild(pvEl('p',m.venue+(m.venueSource?' · '+m.venueSource:''),'pv-note'));
+        if(h.saved)box.appendChild(pvEl('p','Fecha y rival por confirmar: datos guardados o incompletos.','pv-note'));
+    }
+    function pvPanel(id,title,data){
+        var e=pv(id);e.textContent='';e.hidden=false;e.appendChild(pvEl('h3',title));
+        if(data.error){e.appendChild(pvEl('p','No disponible: '+data.error,'pv-note'));return null;}
+        return e;
+    }
+    function pvSaved(e,data){if(data.saved)e.appendChild(pvEl('p','Datos guardados'+(data.snapshotDate?' del '+data.snapshotDate:'')+' · pueden no estar actualizados.','pv-note'));}
+    function pvNames(){var h=previewState[previewFed].header;return [pvTeam(previewFed),h&&h.next?pvRival(h):'Rival'];}
+    function renderPreviewStandings(data){
+        var e=pvPanel('pv-standings','Comparativa en liga',data);if(!e)return;
+        if(!Object.keys(data.own||{}).length||!Object.keys(data.rival||{}).length)e.appendChild(pvEl('p','Hay datos de clasificación no disponibles; no se estiman valores.','pv-note'));
+        var g=pvEl('div',undefined,'pv-compare'),names=pvNames();
+        [names[0],data.round?'Jornada '+data.round:'Clasificación',names[1]].forEach(function(t){g.appendChild(pvEl('span',t,'pv-team'));});
+        [['pos','Posición'],['pts','Puntos'],['pj','Partidos'],['g','Ganados'],['e','Empatados'],['p','Perdidos'],['gf','Goles a favor'],['ga','Goles en contra']].forEach(function(a){
+            [data.own&&data.own[a[0]],a[1],data.rival&&data.rival[a[0]]].forEach(function(v,i){g.appendChild(pvEl('span',v===undefined||v===null?'—':String(v),i===1?'':'pv-value'));});
+        });e.appendChild(g);pvSaved(e,data);
+    }
+    function renderPreviewHistory(data){
+        var e=pvPanel('pv-history','Últimos cinco partidos',data);if(!e){pvPanel('pv-meeting','Enfrentamiento anterior',data);return;}
+        var names=pvNames(),g=pvEl('div',undefined,'pv-two');
+        [data.own||[],data.rival||[]].forEach(function(rows,i){
+            var side=pvEl('div',undefined,'pv-side');side.appendChild(pvEl('h4',names[i]));
+            var form=pvEl('div',undefined,'pv-form'),last=rows.slice(0,5);
+            last.forEach(function(r){form.appendChild(pvEl('span',r.outcome,'pv-'+String(r.outcome).toLowerCase()));});
+            if(last.length)side.appendChild(form);else side.appendChild(pvEl('p','Sin resultados publicados disponibles.','pv-note'));
+            last.forEach(function(r){
+                var row=pvEl('div',undefined,'pv-matchrow'),label=pvEl('span',r.rival);
+                label.appendChild(pvEl('small','J'+r.round+' · '+r.venue));row.appendChild(label);row.appendChild(pvEl('strong',r.score));side.appendChild(row);
+            });g.appendChild(side);
+        });e.appendChild(g);
+        e.appendChild(pvEl('p','Más reciente primero · marcador desde la perspectiva de cada equipo. G: victoria · E: empate · P: derrota.','pv-note'));
+        if(data.missing&&data.missing.length)e.appendChild(pvEl('p','Histórico incompleto · jornadas no disponibles: '+data.missing.join(', '),'pv-note'));
+        pvSaved(e,data);
+        var m=pvPanel('pv-meeting','Enfrentamiento anterior',{}),p=data.meeting;
+        if(p){m.appendChild(pvEl('div',p.home+' '+p.score+' '+p.away,'pv-meeting'));m.appendChild(pvEl('p','Jornada '+p.round+' · '+pvDate(p.date),'pv-note'));}
+        else m.appendChild(pvEl('p',data.missing&&data.missing.length?'No localizado en las jornadas consultadas.':'No hay enfrentamiento anterior publicado.'));
+        pvSaved(m,data);
+    }
+    function renderPreviewScorers(data){
+        var e=pvPanel('pv-scorers','Máximos goleadores',data);if(!e)return;
+        var names=pvNames(),g=pvEl('div',undefined,'pv-two');
+        [data.own||[],data.rival||[]].forEach(function(rows,i){
+            var side=pvEl('div',undefined,'pv-side');side.appendChild(pvEl('h4',names[i]));
+            if(!rows.length)side.appendChild(pvEl('p','No se encontraron goleadores en los datos recibidos.','pv-note'));
+            rows.slice(0,3).forEach(function(r){var row=pvEl('div',undefined,'pv-matchrow');row.appendChild(pvEl('span',r.player));row.appendChild(pvEl('strong',r.goals+' goles'));side.appendChild(row);});
+            g.appendChild(side);
+        });e.appendChild(g);pvSaved(e,data);
+    }
+    function previewReceive(fed,token,kind,data){
+        var s=previewState[fed];if(!s||s.token!==token)return;
+        var visible=currentScreen==='match-preview'&&previewFed===fed;
+        if(kind==='header'){
+            if(s.header&&s.header.next&&data.next&&[s.header.next.homeId,s.header.next.awayId,s.header.next.round].join('|')!==[data.next.homeId,data.next.awayId,data.next.round].join('|')){
+                if(visible)['standings','history','meeting','scorers'].forEach(function(k){pv('pv-'+k).hidden=true;});
+            }
+            s.header=data;s.last=Date.now();s.busy=false;renderPreviewCard(fed,data);
+            if(visible){renderPreviewHero(data);pv('preview-status').textContent=(data.note||fed.toUpperCase())+(data.next?' · consultando estadísticas…':'');}
+        }else if(kind==='error'){
+            s.busy=false;
+            if(pvValid(s.header)){
+                s.header.saved=true;s.header.note='Datos guardados · no se pudo actualizar';renderPreviewCard(fed,s.header);
+            }else {s.header=null;renderPreviewCard(fed,{note:'No se pudo consultar el calendario. Pulsa Ver previa para reintentar.'});}
+            if(visible){pv('preview-status').textContent='No se pudo actualizar: '+data.message;if(pvValid(s.header))renderPreviewHero(s.header);}
+        }else{
+            if(kind==='done'){s.busy=false;s.panels.done=true;if(visible)pv('preview-status').textContent=(s.header&&s.header.note)||fed.toUpperCase();}
+            else if(['standings','history','scorers'].indexOf(kind)>=0){
+                s.panels[kind]=data;
+                if(visible){
+                    if(kind==='standings')renderPreviewStandings(data);
+                    if(kind==='history')renderPreviewHistory(data);
+                    if(kind==='scorers')renderPreviewScorers(data);
+                }
+            }
+        }
+    }
+    function restorePreviewPanels(){
+        var s=previewState[previewFed];
+        if(s.header)renderPreviewHero(s.header);
+        if(s.panels.standings)renderPreviewStandings(s.panels.standings);
+        if(s.panels.history)renderPreviewHistory(s.panels.history);
+        if(s.panels.scorers)renderPreviewScorers(s.panels.scorers);
+        if(s.panels.done)pv('preview-status').textContent=(s.header&&s.header.note)||previewFed.toUpperCase();
+    }
+
+</script>
+<script src="./pwa.js"></script>
+
+</body>
+</html>
